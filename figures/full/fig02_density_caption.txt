@@ -1,0 +1,1 @@
+(a) Barrier lifetime and (b) worst-case detection probability over a 300-round mission versus the number of static sensors (10% compromised, 20 mobile sensors). Lines are means of 30 networks with 95% confidence bands; faint dots are individual networks for TABS and MOB-GAP.

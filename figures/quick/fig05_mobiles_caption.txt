@@ -1,0 +1,1 @@
+(a) Barrier lifetime and (b) worst-case detection probability versus the number of mobile sensors. Lines are means of 3 networks with 95% confidence bands; faint dots are individual networks for TABS and MOB-GAP.

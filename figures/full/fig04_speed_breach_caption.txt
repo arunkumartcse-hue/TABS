@@ -1,0 +1,1 @@
+Rounds without a complete barrier after initial deployment versus mobile speed (logarithmic axis). Static-only schemes are omitted because they never wait for mobile sensors. Lines are means of 30 networks with 95% confidence bands; faint dots are individual networks for TABS and MOB-GAP.

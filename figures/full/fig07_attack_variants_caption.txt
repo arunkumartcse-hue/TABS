@@ -1,0 +1,1 @@
+Worst-case detection probability under (a) different true drop probabilities (TABS assumes 0.5), (b) a battery-drain attack, (c) later on-off attack starts and (d) different numbers of test crossings per round. Lines are means of 30 networks per point with 95% confidence bands; faint dots are individual networks for TABS and MOB-GAP.

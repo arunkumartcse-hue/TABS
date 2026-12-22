@@ -1,0 +1,1 @@
+Barrier lifetime without attacks or mobile sensors compared with the optimal maximum-flow bound. Mean of 30 random networks per point; shaded bands are 95% confidence intervals.

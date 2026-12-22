@@ -1,0 +1,1 @@
+Effect of the suspicion threshold on (a) worst-case detection, (b) barrier lifetime and (c) the true positive rate (TPR) and false positive rate (FPR) with which TABS flags compromised sensors. Means of 3 networks with 95% confidence bands.

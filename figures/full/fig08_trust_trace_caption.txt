@@ -1,0 +1,1 @@
+Mean Bayesian honesty probability of sensors that have received trust evidence, for honest and misbehaving sensors (TABS, default setting, 10 networks). The dotted line is the threshold.

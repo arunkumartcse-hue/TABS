@@ -1,0 +1,1 @@
+Mean time per planning call versus network size at constant density (belt length 2.5 m per sensor), on logarithmic axes. Measured on the machine that ran the experiments; mean of 10 networks.

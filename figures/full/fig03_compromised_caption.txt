@@ -1,0 +1,1 @@
+Detection probability over a 300-round mission for (a) a worst-case intruder that crosses through the fewest misbehaving sensors and (b) intruders on random straight paths, versus the fraction of compromised sensors. Lines are means of 30 networks with 95% confidence bands; faint dots are individual networks for TABS and MOB-GAP.
