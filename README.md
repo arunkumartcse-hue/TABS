@@ -46,6 +46,3 @@ No packages need to be installed: Colab already has NumPy, SciPy, pandas, Networ
 Every scheme is run on the same networks with the same random test crossings, so all comparisons are paired by network.
 The file `results/full/run_info.json` records the code hash, library versions and default parameters of the run.
 
-## After the run
-
-Send the zip from notebook 2 to the co-author who drafted the manuscript, so that the numbers in the text can be checked against your run. Small differences in the last digit can come from different library versions; the p-values and conclusions should not change.
