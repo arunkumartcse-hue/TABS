@@ -55,11 +55,13 @@ DEFAULT = dict(
     trust_prior=0.1,            # prior prob. that a node is compromised (assumed)
     trust_pm=0.05,              # assumed miss prob. of honest nodes
     trust_pd=0.5,               # assumed drop prob. of compromised nodes (true p_drop unknown)
+    trust_decay=1.0,            # forgetting factor applied to alpha, beta every round (1.0 = no forgetting)
     # ---------------- planner ----------------
     lam=0.5,                    # weight of residual-energy term
     c0=0.1,                     # base cost per static node
     mob_cost=1.0,               # cost per mobile post in path weight
     gap_max_mob=2,              # max mobiles per gap edge
+    boundary_rule="ceil",       # "ceil": k = ceil(x/2Rs) (original); "min": k = max(0, ceil((x-Rs)/2Rs))
     # ---------------- evaluation ----------------
     horizon=300,                # mission horizon for horizon metrics (rounds)
     T_max=3000,                 # hard stop
@@ -75,6 +77,8 @@ FLAGS = {
     "TABS":       dict(trust=True,  mobile=True,  standin=True,  mbb=True),
     "TABS-noMBB": dict(trust=True,  mobile=True,  standin=True,  mbb=False),
     "TABS-noSI":  dict(trust=True,  mobile=True,  standin=False, mbb=True),
+    # extra baseline (not in SCHEMES, so earlier experiments are unchanged): mobile gap filling with trust exclusion
+    "MOB-TRUST":  dict(trust=True,  mobile=True,  standin=False, mbb=False),
 }
 
 
@@ -116,8 +120,12 @@ class World:
         keep = k <= p["gap_max_mob"]
         self.pairs, self.pair_k = pr[keep], k[keep]
         x = self.pos[:, 0]
-        self.kL = np.where(x <= Rs, 0, np.ceil(x / (2 * Rs))).astype(int)            # mobiles to left edge
-        self.kR = np.where(x >= p["L"] - Rs, 0, np.ceil((p["L"] - x) / (2 * Rs))).astype(int)
+        if p["boundary_rule"] == "min":       # minimal count: last post may stand Rs inside the boundary
+            self.kL = np.maximum(0, np.ceil((x - Rs) / (2 * Rs))).astype(int)
+            self.kR = np.maximum(0, np.ceil((p["L"] - x - Rs) / (2 * Rs))).astype(int)
+        else:
+            self.kL = np.where(x <= Rs, 0, np.ceil(x / (2 * Rs))).astype(int)            # mobiles to left edge
+            self.kR = np.where(x >= p["L"] - Rs, 0, np.ceil((p["L"] - x) / (2 * Rs))).astype(int)
 
     # ----- reference values -----
     def static_graph(self, nodes=None):
@@ -296,7 +304,8 @@ class Run:
         if not path: return posts
         x0, y0 = P[path[0]]
         k = int(self.w.kL[path[0]])
-        posts += [np.array([x0 * (1 - j / k), y0]) for j in range(1, k + 1)] if k else []
+        xe = Rs if p["boundary_rule"] == "min" else 0.0          # x of the last post on the left
+        posts += [np.array([xe if j == k else x0 - (x0 - xe) * j / k, y0]) for j in range(1, k + 1)] if k else []
         for u, v in zip(path[:-1], path[1:]):
             d = np.linalg.norm(P[u] - P[v])
             if d > 2 * Rs:
@@ -304,7 +313,8 @@ class Run:
                 posts += [P[u] + (P[v] - P[u]) * j / (k + 1) for j in range(1, k + 1)]
         x1, y1 = P[path[-1]]
         k = int(self.w.kR[path[-1]])
-        posts += [np.array([x1 + (p["L"] - x1) * j / k, y1]) for j in range(1, k + 1)] if k else []
+        xe = p["L"] - Rs if p["boundary_rule"] == "min" else p["L"]
+        posts += [np.array([xe if j == k else x1 + (xe - x1) * j / k, y1]) for j in range(1, k + 1)] if k else []
         return posts
 
     def _assign(self, posts, t, depart=None):
@@ -475,6 +485,8 @@ class Run:
                 self.rem[st_arr] -= np.where(mis[st_arr], p["drain"], 1.0)
             if mob: self.mob_E[np.array(mob)] -= 1.0
             # ---------------- trust evidence (test crossings) ----------------
+            if p["trust_decay"] < 1.0:          # exponential forgetting of old evidence (all sensors)
+                self.alpha *= p["trust_decay"]; self.beta *= p["trust_decay"]
             if len(st_arr) and p["probes"] > 0:
                 lines = np.column_stack([self.rng.uniform(0, p["L"], p["probes"]),
                                          self.rng.uniform(0, p["L"], p["probes"])])
