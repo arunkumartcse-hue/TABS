@@ -1,10 +1,10 @@
 {
-  "code_hash": "6eab52e40563",
+  "code_hash": "1298988c9845",
   "python": "3.13.18",
-  "numpy": "2.4.6",
-  "scipy": "1.16.3",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
   "networkx": "3.7",
-  "pandas": "2.2.3",
+  "pandas": "3.0.5",
   "defaults": {
     "L": 1000.0,
     "W": 100.0,
@@ -31,10 +31,12 @@
     "trust_prior": 0.1,
     "trust_pm": 0.05,
     "trust_pd": 0.5,
+    "trust_decay": 1.0,
     "lam": 0.5,
     "c0": 0.1,
     "mob_cost": 1.0,
     "gap_max_mob": 2,
+    "boundary_rule": "ceil",
     "horizon": 300,
     "T_max": 3000,
     "n_lines": 300,
@@ -42,5 +44,9 @@
   },
   "quick_test": false,
   "n_seeds": 30,
-  "started": "2026-12-16 08:12:03"
+  "started": "2026-12-16 10:26:27",
+  "earlier_code_hashes": [
+    "6eab52e40563",
+    "df0367d52c2f"
+  ]
 }

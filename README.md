@@ -7,8 +7,8 @@ These files reproduce every experiment, figure and table of the manuscript for *
 
 | File | What it does | Run time on free Colab CPU |
 |---|---|---|
-| `01_TABS_Experiments.ipynb` | Writes the simulator (`tabs_sim.py`) to Drive and runs experiments E0–E10. Results are saved as CSV files. | Quick test: about 1–2 min. Full run: about 15–30 min |
-| `02_TABS_Figures_and_Statistics.ipynb` | Reads the CSV files and makes Figs. 4–13 (vector PDF), tables (CSV and LaTeX), Wilcoxon signed-rank tests with Holm correction and a zip of all outputs. | About 1 min |
+| `01_TABS_Experiments.ipynb` | Writes the simulator (`tabs_sim.py`) to Drive and runs experiments E0–E14. Results are saved as CSV files. | Quick test: about 1–2 min. Full run: about 15–30 min |
+| `02_TABS_Figures_and_Statistics.ipynb` | Reads the CSV files and makes Figs. 4–14 (vector PDF), tables (CSV and LaTeX), Wilcoxon signed-rank tests with Holm correction, the Section 6 diagnostics (detection delay, stand-in contention) and a zip of all outputs. | About 2 min |
 | `03_TABS_Schematics.ipynb` | Draws the method schematics, Figs. 1–3 (PDF and 600-dpi PNG). Needs no results. | Under 1 min |
 | `tabs_sim.py` | The simulator as a plain Python file, for reading or running outside Colab. Notebook 1 already contains the same code, so you do not need to upload this file. | – |
 
@@ -40,9 +40,24 @@ No packages need to be installed: Colab already has NumPy, SciPy, pandas, Networ
 | E6 | suspicion threshold θ | Sensitivity (Fig. 11) |
 | E7a–d | true drop probability, battery drain, on–off start, test crossings | Robustness to attack variants (Fig. 12) |
 | E8 | deployment pattern | Robustness to non-uniform deployment (table) |
-| E9 | network size at constant density | Scalability (Fig. 13) |
+| E9 | network size at constant density | Scalability (Fig. 14) |
 | E10 | – | Trust traces (Fig. 6) |
+| E11 | forgetting factor of the trust evidence | Table 5 |
+| E12a, E12b | extra baseline MOB-TRUST at the default setting and versus the compromised fraction | Table 4, Figs. 5 and 8 |
+| E13a–c | travel energy per metre, mobile battery, planner cost per mobile post | Fig. 13 |
+| E14 | minimal mobile count on boundary edges, default setting | Section 6.7 check |
 
-Every scheme is run on the same networks with the same random test crossings, so all comparisons are paired by network.
-The file `results/full/run_info.json` records the code hash, library versions and default parameters of the run.
+Every scheme is run on the same networks with the same random test crossings, so all comparisons are paired by network. The file `results/full/run_info.json` records the code hash, library versions and default parameters of the run.
 
+## Contents of this repository
+
+- `results/full/`: raw per-network results of every experiment (CSV) and `run_info.json`.
+- `tables/full/`: summary tables, Wilcoxon signed-rank tests with Holm correction and the Section 6 diagnostics.
+- `figures/full/` and `figures/schematics/`: the figures of the manuscript as vector PDF.
+
+All experiments (E0–E14) were run on the free Google Colab CPU runtime (Intel Xeon at 2.20 GHz, two virtual cores, 12.7 GiB of memory).
+Every scheme is evaluated on the same seeded networks, so the experiments can be repeated exactly with the notebooks.
+
+## Citation
+
+If you use this code, please cite the accompanying article (details will be added after publication).
